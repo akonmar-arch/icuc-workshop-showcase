@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10101b"><title>AI 音乐展厅 · Workshop 成果</title>
+  <link rel="icon" type="image/svg+xml" href="./展厅资源/Logo白色.svg">
+  <link rel="stylesheet" href="./展厅资源/arcade.css"><link rel="stylesheet" href="./展厅资源/music.css">
+  <script defer src="./展厅资源/music-catalog.js"></script><script defer src="./展厅资源/music-windows.js"></script>
+  <script defer src="./展厅资源/music-wave.js"></script><script defer src="./展厅资源/music.js"></script>
+</head>
+<body class="music-page">
+<header class="top"><div class="navshell">
+  <a class="brand" href="./index.html" aria-label="返回作品首页"><img class="brand-logo" src="./展厅资源/Logo白色.svg" alt="中国传媒大学校徽"></a>
+  <nav aria-label="主导航"><a class="navlink" href="./index.html">首页</a><a class="navlink" href="./index.html#library">作品目录</a><a class="navlink active" href="./music.html" aria-current="page">音乐展厅</a></nav>
+</div></header>
+<main class="shell music-main">
+  <div class="music-intro"><div><h1>AI 音乐展厅</h1><p>学员使用 AI 创作的音乐作品</p></div><p class="collection-stats" id="collection-stats"></p></div>
+  <div class="listening-room">
+    <section class="deck" aria-label="试听播放器">
+      <div class="scope-stage">
+        <div class="scope-head"><span>瞬时波形</span><span id="scope-status"></span></div>
+        <canvas id="scope" role="img" aria-label="选中曲目的瞬时声音波形"></canvas>
+        <div class="scope-axis" aria-hidden="true"><span>0 ms</span><span>16 ms</span><span>32 ms</span></div>
+      </div>
+      <div class="deck-body">
+        <div class="deck-heading"><span class="play-state" id="play-state" role="status">待播放</span><button id="show-lyrics" class="lyrics-button" type="button" hidden>歌词</button></div>
+        <h2 id="track-title"></h2><p id="track-author" class="artist-name"></p>
+        <div class="seek-area" title="点击或拖动全曲波形可跳转"><canvas id="wave" aria-hidden="true"></canvas><input type="range" id="seek" min="0" max="1" step=".1" value="0" aria-label="播放进度"></div>
+        <div class="timings"><span id="elapsed">0:00</span><span id="duration"></span></div>
+        <div class="transport">
+          <div class="playback"><button id="previous" class="transport-icon" aria-label="上一首"><i class="skip prev-icon" aria-hidden="true"></i></button>
+          <button id="toggle" class="big-play" aria-label="播放"><i class="play-icon" aria-hidden="true"></i></button>
+          <button id="next-track" class="transport-icon" aria-label="下一首"><i class="skip" aria-hidden="true"></i></button></div>
+          <div class="volume"><button id="mute" aria-label="静音" title="静音"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" stroke-linejoin="round"/><g class="loud-lines"><path d="M15 8a5 5 0 0 1 0 8m2.6-11a9 9 0 0 1 0 14" stroke-linecap="round"/></g><path class="mute-cross" d="m16 9 6 6m0-6-6 6" stroke-linecap="round"/></svg></button><input id="volume" type="range" min="0" max="1" step=".01" value=".8" aria-label="音量"></div>
+        </div>
+        <p id="audio-error" role="alert" hidden></p>
+      </div>
+      <audio id="audio" preload="metadata"></audio>
+    </section>
+    <section class="catalog" aria-label="曲目">
+      <nav class="categories" aria-label="音乐分类"><a href="#instrumental" data-group="instrumental">风格化纯音乐 <span></span></a><a href="#songs" data-group="songs">延伸 · 有词曲 <span></span></a></nav>
+      <div class="tracklist-head"><h2 id="list-name">曲目</h2><span id="group-time"></span></div>
+      <ol id="track-list" class="track-list"></ol>
+    </section>
+  </div>
+</main>
+<footer><div class="shell foot"><img class="foot-logo" src="./展厅资源/Logo白色.svg" alt="中国传媒大学校徽"><span>中国传媒大学国际传媒教育学院 · Workshop 成果</span></div></footer>
+<dialog id="lyrics-dialog" aria-labelledby="lyrics-title"><div class="dialog-head"><h2 id="lyrics-title">歌词</h2><form method="dialog"><button type="submit" class="close" aria-label="关闭歌词">×</button></form></div><h3 id="lyric-track"></h3><div id="lyrics-text"></div></dialog>
+</body></html>

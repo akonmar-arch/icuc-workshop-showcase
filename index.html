@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="workshop-arcade" content="1"><meta name="theme-color" content="#10101b"><title>Workshop 成果</title>
+<link rel="icon" type="image/svg+xml" href="./展厅资源/Logo白色.svg"><link rel="stylesheet" href="./展厅资源/arcade.css">
+<link rel="stylesheet" href="./展厅资源/music.css">
+<script defer src="./作品目录.js"></script><script defer src="./展厅资源/arcade.js"></script>
+<script defer src="./展厅资源/music-catalog.js"></script><script defer src="./展厅资源/music-wave.js"></script></head>
+<body><header class="top"><div class="navshell">
+<a class="brand" href="#home" aria-label="返回作品首页"><img class="brand-logo" src="./展厅资源/Logo白色.svg" alt="中国传媒大学校徽"></a>
+<nav aria-label="主导航"><a class="navlink active" href="#home">首页</a><a class="navlink" href="#library">作品目录</a><a class="navlink" href="./music.html">音乐展厅</a></nav>
+<button class="add-btn" id="add"><b aria-hidden="true">＋</b> 添加游戏</button></div></header>
+<main class="shell" id="home">
+<section class="hero" id="hero" aria-label="游戏展映">
+<div class="hero-art" id="hero-art" aria-hidden="true"></div><div class="veil"></div>
+<div class="hero-copy">
+<div class="kicker"><span class="pulse"></span>作品展映 <i></i> <span id="page-code">01 / 03</span></div>
+<div class="hero-titles"><h1 id="hero-title">流星轨迹</h1><div class="english" id="english" lang="en">METEOR TRAIL</div></div>
+<p id="description"></p><div class="byline" id="byline"></div>
+<div class="actions"><a class="play" id="play" href="#"><span class="play-mark" aria-hidden="true"></span>进入游戏</a><button class="guide-btn" id="guide">玩法说明</button></div>
+</div>
+<div class="pager"><button id="prev" aria-label="上一页"><span class="arrow left"></span></button><span id="pager-current">01</span><span class="slash">/</span><span id="pager-total">03</span><button id="next" aria-label="下一页"><span class="arrow"></span></button></div>
+</section>
+<section id="library" class="library" aria-labelledby="library-title"><div class="library-head"><h2 id="library-title">作品目录</h2><span class="library-line"></span><span id="total"></span></div>
+<div id="cards" class="cards"></div></section>
+<section class="library music-preview" aria-labelledby="music-heading">
+<div class="library-head"><h2 id="music-heading"><a href="./music.html">AI 音乐展厅</a></h2><span class="library-line"></span><span>8 首学员作品</span></div>
+<div class="music-collections">
+<a class="collection-link" href="./music.html#instrumental"><canvas class="home-wave" data-track="douce" aria-label="Douce Intimité 全曲声波"></canvas><span><strong>风格化纯音乐</strong><small>6 首作品</small></span><span class="collection-go" aria-hidden="true">→</span></a>
+<a class="collection-link" href="./music.html#songs"><canvas class="home-wave" data-track="right-here" aria-label="Right Here With You 全曲声波"></canvas><span><strong>延伸 · 有词曲</strong><small>2 首作品</small></span><span class="collection-go" aria-hidden="true">→</span></a>
+</div></section>
+</main>
+<footer><div class="shell foot"><img class="foot-logo" src="./展厅资源/Logo白色.svg" alt="中国传媒大学校徽"><span>中国传媒大学国际传媒教育学院 · Workshop 成果</span></div></footer>
+<dialog id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-head"><h2 id="guide-title">玩法说明</h2><button type="button" class="close" aria-label="关闭">×</button></div><h3 id="guide-name"></h3><div id="guide-lines"></div><form method="dialog" class="dialog-actions"><button class="primary">知道了</button></form></dialog>
+<dialog id="add-dialog" aria-labelledby="add-title"><div class="dialog-head"><h2 id="add-title">添加游戏</h2><button type="button" class="close" aria-label="关闭">×</button></div>
+<p class="intro">先把新游戏文件夹放进「Workshop成果」，再选择入口。新游戏会排在现有作品之后。</p>
+<form id="add-form"><div class="fields">
+<label class="full">游戏入口 <span class="path-row"><input id="entry" required placeholder="游戏文件夹/index.html"><span class="pick-dir"><input type="file" id="pick" webkitdirectory multiple aria-label="选择游戏文件夹">选文件夹</span></span></label>
+<label id="entry-options-label" class="full" hidden>文件夹里的 HTML 入口<select id="entry-options"></select></label>
+<label>游戏名称<input id="game-name" required maxlength="45" placeholder="作品名称"></label><label>创作者 <small>选填</small><input id="creator" maxlength="55" placeholder="姓名或小组"></label>
+<label class="full">一句话简介 <small>选填</small><input id="summary" maxlength="125" placeholder="玩家可以在作品里做什么？"></label>
+<label class="full">封面 <small>选填</small><input type="file" id="cover" accept="image/png,image/jpeg,image/webp"></label>
+</div><p class="feedback" id="feedback" role="status"></p>
+<div class="dialog-actions"><button id="download" class="outline" type="button">下载更新后的目录</button><button id="save" class="primary" type="submit">保存到合集</button></div>
+<p class="form-help">保存时请选择当前「Workshop成果」文件夹。也可下载目录文件，放回合集并替换原来的「作品目录.js」。</p></form></dialog>
+<noscript>请启用浏览器的 JavaScript 以浏览游戏目录。</noscript>
+</body></html>

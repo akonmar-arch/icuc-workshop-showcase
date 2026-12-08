@@ -1,0 +1,14 @@
+VibeXR
+Copyright 2026 Rongxuan Mu
+
+This product includes the VibeXR framework (framework/vibexr.html, framework/vibexr-display.js),
+the VibeXR agent skill (skill/vibexr/) and the VibeXR documentation (docs/), all licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+The name "VibeXR", in any capitalisation or spacing (VibeXR, vibeXR, VIBEXR, Vibe XR, vibexr.io ...),
+and the VibeXR mark are not licensed by the Apache License (section 6): you may use, change and
+redistribute the code, but a modified version may not be called by that name or presented as made or
+endorsed by the VibeXR project.
+
+The VibeXR framework loads three.js (MIT, https://github.com/mrdoob/three.js) and, for hands without
+their own models, the WebXR Input Profiles hand models (MIT, https://github.com/immersive-web/webxr-input-profiles).
